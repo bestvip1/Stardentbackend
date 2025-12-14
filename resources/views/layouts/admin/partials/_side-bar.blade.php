@@ -500,6 +500,15 @@
                                 </span>
                             </a>
                         </li>
+                        <li>
+                            <a class="nav-link {{ Request::is('admin/deal/bogo-offer') || Request::is('admin/deal/bogo-offer*') ? 'active' : '' }}"
+                               href="{{ route('admin.bogo-offer.index') }}"
+                               title="{{ translate('BOGO_Offers') }}">
+                                <span class="text-truncate">
+                                    {{ translate('BOGO_Offers') }}
+                                </span>
+                            </a>
+                        </li>
                     </ul>
                 </li>
 

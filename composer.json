@@ -94,7 +94,8 @@
             "app/Utils/settings.php",
             "app/Utils/panel-helpers.php",
             "app/Utils/theme-helpers.php",
-            "app/Utils/vendor-helpers.php"
+            "app/Utils/vendor-helpers.php",
+            "app/Helpers/BogoHelper.php"
         ],
         "psr-4": {
             "App\\": "app/",

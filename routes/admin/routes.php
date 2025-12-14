@@ -48,6 +48,7 @@ use App\Http\Controllers\Admin\Settings\ErrorLogsController;
 use App\Http\Controllers\Admin\Employee\CustomRoleController;
 use App\Http\Controllers\Admin\Product\SubCategoryController;
 use App\Http\Controllers\Admin\Promotion\FlashDealController;
+use App\Http\Controllers\Admin\Promotion\BogoOfferController;
 use App\Http\Controllers\Admin\CategoryShippingCostController;
 use App\Http\Controllers\Admin\Settings\FileManagerController;
 use App\Http\Controllers\Admin\Settings\InhouseShopController;
@@ -577,6 +578,22 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['admin', '
             Route::controller(ClearanceSalePrioritySetupController::class)->group(function () {
                 Route::get('priority-setup', 'index')->name('priority-setup');
                 Route::post('priority-setup-config', 'updateConfig')->name('priority-setup-config');
+            });
+        });
+
+        // BOGO Offer Routes
+        Route::group(['prefix' => 'bogo-offer', 'as' => 'bogo-offer.'], function () {
+            Route::controller(BogoOfferController::class)->group(function () {
+                Route::get('/', 'index')->name('index');
+                Route::get('create', 'create')->name('create');
+                Route::post('store', 'store')->name('store');
+                Route::get('edit/{id}', 'edit')->name('edit');
+                Route::post('update/{id}', 'update')->name('update');
+                Route::post('status-update', 'updateStatus')->name('status-update');
+                Route::delete('delete/{id}', 'destroy')->name('delete');
+                Route::get('search-products', 'searchProducts')->name('search-products');
+                Route::get('get-sub-categories', 'getSubCategories')->name('get-sub-categories');
+                Route::get('get-products-by-category', 'getProductsByCategory')->name('get-products-by-category');
             });
         });
     });
